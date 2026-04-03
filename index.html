@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threshold — Expressive Arts Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --indigo: #2E2455;
+            --indigo-light: #4A3F7A;
+            --amber: #C87B30;
+            --amber-light: #E8A838;
+            --amber-glow: #F2D49B;
+            --rose: #B4717A;
+            --rose-light: #D4959E;
+            --slate-blue: #5B7FA5;
+            --slate-blue-light: #7FA0C2;
+            --gold: #D4A853;
+            --gold-light: #F0D590;
+            --charcoal: #2A2A36;
+            --slate: #55556A;
+            --warm-gray: #8A8A9E;
+            --parchment: #F5F0E8;
+            --parchment-dark: #EDE5D8;
+            --cream: #FDFAF3;
+            --surface: #FFFFFF;
+            --border: #E0D8CC;
+            --gradient-dusk: linear-gradient(135deg, var(--indigo) 0%, var(--amber) 100%);
+            --gradient-twilight: linear-gradient(135deg, var(--slate-blue) 0%, var(--rose) 100%);
+            --gradient-ember: linear-gradient(135deg, var(--amber) 0%, var(--gold) 100%);
+        }
+
+        body {
+            font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+            background: var(--parchment);
+            color: var(--charcoal);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background blobs */
+        .bg-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: drift 30s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-blob.b1 { width: 420px; height: 420px; background: var(--indigo); top: -160px; right: -120px; }
+        .bg-blob.b2 { width: 360px; height: 360px; background: var(--amber); bottom: -120px; left: -100px; animation-delay: -10s; }
+        .bg-blob.b3 { width: 300px; height: 300px; background: var(--rose); top: 45%; right: 10%; animation-delay: -18s; }
+        .bg-blob.b4 { width: 260px; height: 260px; background: var(--slate-blue); top: 20%; left: -80px; animation-delay: -24s; }
+        .bg-blob.b5 { width: 200px; height: 200px; background: var(--gold); bottom: 30%; right: -60px; animation-delay: -6s; }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(35px, -35px) scale(1.12); }
+            66% { transform: translate(-25px, 25px) scale(0.88); }
+        }
+
+        /* Top accent bar */
+        body::before {
+            content: '';
+            display: block;
+            height: 4px;
+            background: var(--gradient-dusk);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .header-label {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 0.5rem;
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--indigo);
+            letter-spacing: 0.04em;
+            margin-bottom: 0.4rem;
+            line-height: 1.15;
+        }
+        .subtitle {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--slate);
+            margin-bottom: 0.25rem;
+        }
+        .byline {
+            font-size: 0.85rem;
+            color: var(--warm-gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Progress bar */
+        .progress-bar-container {
+            margin: 1.5rem 0 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .progress-track {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-dusk);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+        .progress-label {
+            font-size: 0.75rem;
+            color: var(--warm-gray);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* Nav pills */
+        .nav {
+            display: flex;
+            gap: 0.35rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .nav button {
+            font-family: 'EB Garamond', serif;
+            padding: 0.55rem 1.1rem;
+            border-radius: 50px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            color: var(--slate);
+            font-weight: 500;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .nav button:hover { border-color: var(--indigo-light); color: var(--indigo); }
+        .nav button.active {
+            background: var(--indigo);
+            border-color: var(--indigo);
+            color: #fff;
+            box-shadow: 0 3px 12px rgba(46,36,85,0.25);
+        }
+        .nav button.visited::after {
+            content: ' \2713';
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        /* Pages */
+        .page { display: none; }
+        .page.active { display: block; animation: pageIn 0.4s ease; }
+        @keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: 14px;
+            padding: 2.25rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        /* Typography */
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--indigo);
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+        h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 0.75rem;
+        }
+        .body-text {
+            font-size: 1.05rem;
+            color: var(--slate);
+            line-height: 1.85;
+        }
+        .body-text strong { color: var(--charcoal); }
+        .section-label {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            margin-bottom: 0.5rem;
+        }
+        .section-label.accent { color: var(--amber); }
+        .section-label.indigo { color: var(--indigo-light); }
+
+        /* Quote box */
+        .quote-box {
+            background: linear-gradient(135deg, rgba(46,36,85,0.06) 0%, rgba(200,123,48,0.06) 100%);
+            padding: 2rem 2rem 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 3px solid var(--indigo);
+            text-align: center;
+        }
+        .quote-text {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--charcoal);
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+        }
+        .quote-author { font-size: 0.88rem; color: var(--warm-gray); font-weight: 500; }
+
+        /* Callout / info box */
+        .callout {
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 3px solid var(--border);
+        }
+        .callout.amber { border-left-color: var(--amber); background: rgba(200,123,48,0.06); }
+        .callout.indigo { border-left-color: var(--indigo); background: rgba(46,36,85,0.06); }
+        .callout.rose { border-left-color: var(--rose); background: rgba(180,113,122,0.06); }
+        .callout.slate { border-left-color: var(--slate-blue); background: rgba(91,127,165,0.06); }
+        .callout p { font-size: 0.98rem; color: var(--slate); line-height: 1.8; }
+        .callout p strong { color: var(--charcoal); }
+
+        /* Meditation / script box */
+        .script-box {
+            background: var(--parchment);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border);
+        }
+        .script-box h3 { color: var(--indigo); margin-bottom: 1rem; }
+        .script-box p { font-size: 1rem; color: var(--slate); line-height: 1.9; margin-bottom: 1rem; }
+        .script-box p:last-child { margin-bottom: 0; }
+
+        /* Breath anchor */
+        .breath-anchor {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin: 1.5rem 0;
+        }
+        .breath-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid var(--indigo);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: var(--indigo);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .breath-circle.active {
+            animation: breathe 8s infinite ease-in-out;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); border-color: var(--indigo); }
+            25% { transform: scale(1.2); border-color: var(--amber); }
+            50% { transform: scale(1); border-color: var(--indigo); }
+            75% { transform: scale(0.9); border-color: var(--rose); }
+        }
+        .breath-label { font-size: 0.9rem; color: var(--warm-gray); }
+
+        /* Body scan */
+        .body-scan {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .body-region {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-family: 'EB Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .body-region:hover { border-color: var(--indigo-light); }
+        .body-region.selected { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+        /* Polyvagal zone selector */
+        .zone-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+        .zone-card {
+            padding: 1.25rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .zone-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+        .zone-card.selected { border-width: 2px; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+        .zone-card.green { border-color: #6B9E78; }
+        .zone-card.green.selected { background: rgba(107,158,120,0.08); border-color: #6B9E78; }
+        .zone-card.yellow { border-color: var(--amber); }
+        .zone-card.yellow.selected { background: rgba(200,123,48,0.08); border-color: var(--amber); }
+        .zone-card.red { border-color: var(--rose); }
+        .zone-card.red.selected { background: rgba(180,113,122,0.08); border-color: var(--rose); }
+        .zone-symbol { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; color: var(--charcoal); }
+        .zone-label { font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+        .zone-desc { font-size: 0.82rem; color: var(--warm-gray); line-height: 1.5; }
+
+        /* Emotion chips */
+        .chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .chip {
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-family: 'EB Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chip:hover { border-color: var(--amber); color: var(--amber); }
+        .chip.selected { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+        /* Rose Bud Thorn */
+        .rbt-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .rbt-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+        .rbt-card h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .rbt-card .rbt-prompt {
+            font-size: 0.82rem;
+            color: var(--warm-gray);
+            font-style: italic;
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        .rbt-card textarea {
+            width: 100%;
+            min-height: 70px;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'EB Garamond', serif;
+            font-size: 0.95rem;
+            color: var(--charcoal);
+            resize: vertical;
+            background: var(--parchment);
+            line-height: 1.6;
+        }
+        .rbt-card textarea:focus { outline: none; border-color: var(--indigo-light); }
+        .rbt-rose h4 { color: var(--rose); }
+        .rbt-rose { border-color: rgba(180,113,122,0.3); }
+        .rbt-bud h4 { color: #6B9E78; }
+        .rbt-bud { border-color: rgba(107,158,120,0.3); }
+        .rbt-thorn h4 { color: var(--amber); }
+        .rbt-thorn { border-color: rgba(200,123,48,0.3); }
+
+        /* Bridge question */
+        .bridge-box {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(46,36,85,0.06) 0%, rgba(200,123,48,0.06) 100%);
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(46,36,85,0.1);
+        }
+        .bridge-box p {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--indigo);
+            line-height: 1.7;
+        }
+
+        /* Flip cards */
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .flip-card {
+            perspective: 800px;
+            height: 200px;
+            cursor: pointer;
+        }
+        .flip-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1.5px solid var(--border);
+        }
+        .flip-front {
+            background: var(--surface);
+        }
+        .flip-front .flip-symbol {
+            font-size: 1.8rem;
+            color: var(--indigo);
+            margin-bottom: 0.75rem;
+        }
+        .flip-front h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--indigo);
+            margin-bottom: 0.25rem;
+        }
+        .flip-front .flip-hint {
+            font-size: 0.78rem;
+            color: var(--warm-gray);
+            font-style: italic;
+        }
+        .flip-back {
+            background: var(--parchment);
+            transform: rotateY(180deg);
+            border-color: var(--indigo-light);
+        }
+        .flip-back p {
+            font-size: 0.92rem;
+            color: var(--slate);
+            line-height: 1.75;
+        }
+
+        /* Station grid */
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .station-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .station-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-dusk);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .station-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(46,36,85,0.1);
+            border-color: var(--indigo-light);
+        }
+        .station-card:hover::before { opacity: 1; }
+        .station-card.visited { border-color: var(--indigo-light); background: linear-gradient(135deg, rgba(46,36,85,0.03) 0%, rgba(200,123,48,0.03) 100%); }
+        .station-card.visited::before { opacity: 1; }
+        .station-symbol { font-size: 2rem; display: block; margin-bottom: 0.75rem; color: var(--indigo); }
+        .station-card h3 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+        .station-card .st-sub { font-size: 0.78rem; color: var(--warm-gray); margin-bottom: 0.75rem; }
+        .station-card .st-desc { font-size: 0.88rem; color: var(--slate); line-height: 1.6; }
+
+        /* Station progress badges */
+        .station-progress {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .st-badge {
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            background: var(--parchment-dark);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--warm-gray);
+            transition: all 0.3s;
+        }
+        .st-badge.completed { background: var(--indigo); color: #fff; }
+
+        /* Discussion prompts */
+        .discussion-list {
+            list-style: none;
+            counter-reset: disc;
+            margin: 1.5rem 0;
+        }
+        .discussion-item {
+            counter-increment: disc;
+            padding: 1.25rem 1.25rem 1.25rem 3.5rem;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            position: relative;
+            font-size: 1rem;
+            color: var(--slate);
+            line-height: 1.75;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .discussion-item:hover {
+            border-color: var(--indigo-light);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .discussion-item::before {
+            content: counter(disc);
+            position: absolute;
+            left: 1.25rem;
+            top: 1.25rem;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--amber);
+        }
+        .discussion-item .depth-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.15rem 0.5rem;
+            border-radius: 3px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .depth-tag.surface { background: rgba(107,158,120,0.12); color: #6B9E78; }
+        .depth-tag.mid { background: rgba(200,123,48,0.12); color: var(--amber); }
+        .depth-tag.deep { background: rgba(46,36,85,0.12); color: var(--indigo); }
+
+        /* Affirmations */
+        .affirmation-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .affirmation-list li {
+            padding: 0.85rem 1.25rem;
+            border-left: 3px solid var(--gold);
+            background: rgba(212,168,83,0.06);
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--charcoal);
+            line-height: 1.7;
+        }
+
+        /* Check-out textarea */
+        .checkout-box textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            color: var(--charcoal);
+            resize: vertical;
+            background: var(--parchment);
+            line-height: 1.7;
+        }
+        .checkout-box textarea:focus { outline: none; border-color: var(--indigo-light); }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            backdrop-filter: blur(4px);
+        }
+        .modal.show { display: flex; }
+        .modal-content {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 660px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: pageIn 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--gradient-dusk);
+            border-radius: 16px 16px 0 0;
+        }
+        .modal-close {
+            position: absolute;
+            top: 0.75rem; right: 1rem;
+            background: none; border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--warm-gray);
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .modal-close:hover { background: var(--parchment); color: var(--charcoal); }
+        .prompt-list { list-style: none; }
+        .prompt-list li {
+            padding: 1.1rem 1.25rem;
+            background: linear-gradient(135deg, rgba(46,36,85,0.04) 0%, rgba(200,123,48,0.04) 100%);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            color: var(--slate);
+            line-height: 1.75;
+            border-left: 3px solid var(--indigo);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .prompt-list li:hover { transform: translateX(4px); box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+
+        /* Divider */
+        .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1.25rem 1rem 3rem; }
+            .card { padding: 1.5rem; }
+            .nav { gap: 0.25rem; }
+            .nav button { padding: 0.45rem 0.8rem; font-size: 0.82rem; }
+            .station-grid { grid-template-columns: 1fr 1fr; }
+            .flip-grid { grid-template-columns: 1fr; }
+            .flip-card { height: 180px; }
+            .zone-selector { grid-template-columns: 1fr; }
+            .rbt-grid { grid-template-columns: 1fr; }
+            .modal-content { padding: 1.75rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-blob b1"></div>
+    <div class="bg-blob b2"></div>
+    <div class="bg-blob b3"></div>
+    <div class="bg-blob b4"></div>
+    <div class="bg-blob b5"></div>
+
+    <div class="container">
+        <div class="header">
+            <p class="header-label">Expressive Arts Group</p>
+            <h1>Threshold</h1>
+            <p class="subtitle">What Lives in the Space Between Who You Were and Who You're Becoming?</p>
+            <p class="byline">Facilitated by Brian Nuckols &middot; Center for Discovery</p>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 20%"></div></div>
+            <span class="progress-label" id="progressLabel">1 / 5</span>
+        </div>
+
+        <div class="nav" id="navPills">
+            <button class="active" onclick="showPage(0)">Opening</button>
+            <button onclick="showPage(1)">Psychoeducation</button>
+            <button onclick="showPage(2)">Creative Stations</button>
+            <button onclick="showPage(3)">Discussion</button>
+            <button onclick="showPage(4)">Closing</button>
+        </div>
+
+        <!-- ==================== PAGE 1: OPENING ==================== -->
+        <div class="page active" id="page0">
+            <div class="card">
+                <h2>Grounding Breath Anchor</h2>
+                <p class="body-text" style="margin-bottom:1rem;">Before we begin, let's arrive. Click the circle below to start a guided breathing rhythm. Four counts in, four counts hold, four counts out.</p>
+                <div class="breath-anchor">
+                    <div class="breath-circle" id="breathCircle" onclick="toggleBreath()">
+                        <span id="breathText">Begin</span>
+                    </div>
+                    <p class="breath-label" id="breathLabel">Tap to start</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Body Scan Check-In</h2>
+                <p class="body-text" style="margin-bottom:1rem;">Where are you holding today? Select any regions that feel activated, tense, or alive right now.</p>
+                <div class="body-scan" id="bodyScan">
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Head / Jaw</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Throat</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Shoulders</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Chest</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Stomach</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Hands</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Low Back</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Hips</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Legs / Feet</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">All Over</span>
+                    <span class="body-region" onclick="this.classList.toggle('selected')">Numb / Disconnected</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Window of Tolerance</h2>
+                <p class="body-text" style="margin-bottom:1rem;">Which zone feels most accurate right now? No judgment. Just noticing.</p>
+                <div class="zone-selector">
+                    <div class="zone-card green" onclick="selectZone(this)">
+                        <span class="zone-symbol">&#9678;</span>
+                        <p class="zone-label">Ventral Vagal</p>
+                        <p class="zone-desc">Safe, grounded, connected. Present and regulated.</p>
+                    </div>
+                    <div class="zone-card yellow" onclick="selectZone(this)">
+                        <span class="zone-symbol">&#9651;</span>
+                        <p class="zone-label">Sympathetic</p>
+                        <p class="zone-desc">Activated, anxious, restless. Fight-or-flight energy.</p>
+                    </div>
+                    <div class="zone-card red" onclick="selectZone(this)">
+                        <span class="zone-symbol">&#9661;</span>
+                        <p class="zone-label">Dorsal Vagal</p>
+                        <p class="zone-desc">Shut down, foggy, collapsed. Frozen or disconnected.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Emotion Check-In</h2>
+                <p class="body-text" style="margin-bottom:1rem;">Select anything that resonates. You can choose as many as feel true.</p>
+                <div class="chip-grid">
+                    <span class="chip" onclick="this.classList.toggle('selected')">Anxious</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Hopeful</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Grieving</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Numb</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Curious</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Angry</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Relieved</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Afraid</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Tender</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Lost</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Restless</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Peaceful</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Ambivalent</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Grateful</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Ashamed</span>
+                    <span class="chip" onclick="this.classList.toggle('selected')">Determined</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Rose, Bud, Thorn</h2>
+                <div class="rbt-grid">
+                    <div class="rbt-card rbt-rose">
+                        <h4>&#9826; Rose</h4>
+                        <p class="rbt-prompt">A moment this week where you felt like yourself&mdash;even briefly&mdash;in the middle of change.</p>
+                        <textarea placeholder="Something that bloomed at the edge..."></textarea>
+                    </div>
+                    <div class="rbt-card rbt-bud">
+                        <h4>&#9830; Bud</h4>
+                        <p class="rbt-prompt">Something emerging in you that doesn't have a shape yet. A possibility at the threshold.</p>
+                        <textarea placeholder="What's forming that you can't quite name..."></textarea>
+                    </div>
+                    <div class="rbt-card rbt-thorn">
+                        <h4>&#9824; Thorn</h4>
+                        <p class="rbt-prompt">Something about being in-between that's been hard. The cost of standing at the edge.</p>
+                        <textarea placeholder="What's sharp about this transition..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="bridge-box">
+                    <p class="section-label accent" style="margin-bottom:0.75rem;">Bridge into Session</p>
+                    <p>Every threshold has two views&mdash;what you're leaving and what you're walking toward. Today we're not going to rush through. We're going to stand in the doorway and see what it has to teach us.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 2: PSYCHOEDUCATION ==================== -->
+        <div class="page" id="page1">
+            <div class="card">
+                <h2>The Space Between</h2>
+                <p class="body-text" style="margin-bottom:1.5rem;">
+                    Liminality comes from the Latin <em>limen</em>&mdash;threshold. It describes the psychological space between an old identity and a new one. In recovery, in grief, in growth&mdash;we spend more time here than we realize. Most of us rush through. Today we slow down.
+                </p>
+
+                <p class="section-label indigo" style="margin-bottom:0.75rem;">Tap each card to reveal</p>
+
+                <div class="flip-grid">
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <span class="flip-symbol">&#9674;</span>
+                                <h4>Why Thresholds Destabilize</h4>
+                                <p class="flip-hint">tap to reveal</p>
+                            </div>
+                            <div class="flip-back">
+                                <p>Identity is a story we tell ourselves. When the story changes&mdash;through recovery, loss, or growth&mdash;the nervous system registers it as threat. You're not broken for feeling destabilized by change. Your brain is doing exactly what it was designed to do: protecting the known self.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <span class="flip-symbol">&#9683;</span>
+                                <h4>Existential Groundlessness</h4>
+                                <p class="flip-hint">tap to reveal</p>
+                            </div>
+                            <div class="flip-back">
+                                <p>Yalom describes the anxiety of freedom: when old structures dissolve, we face the vertigo of possibility. The threshold strips away the familiar scaffolding. What remains is the raw material of choice&mdash;terrifying and liberating in equal measure.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <span class="flip-symbol">&#9670;</span>
+                                <h4>Meaning in the Middle</h4>
+                                <p class="flip-hint">tap to reveal</p>
+                            </div>
+                            <div class="flip-back">
+                                <p>Frankl taught that meaning isn't found only at destinations. It's woven into the space between suffering and response. The threshold is where you choose what your pain will become&mdash;not by arriving somewhere, but by how you stand where you are.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <span class="flip-symbol">&#9651;</span>
+                                <h4>The Body at the Edge</h4>
+                                <p class="flip-hint">tap to reveal</p>
+                            </div>
+                            <div class="flip-back">
+                                <p>Transitions live in the body before the mind catches up. The tight chest, the restless legs, the held breath&mdash;these are somatic signals of a nervous system straddling two worlds. Honoring the body's experience of liminality is the first step toward navigating it.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <span class="flip-symbol">&#8734;</span>
+                                <h4>Recovery as Liminal Space</h4>
+                                <p class="flip-hint">tap to reveal</p>
+                            </div>
+                            <div class="flip-back">
+                                <p>Recovery asks you to let go of an identity&mdash;even a painful one&mdash;before the new one has fully formed. You are no longer who you were in active illness, but you may not yet feel like the person recovery promises. That gap is not failure. It is the threshold itself.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <span class="flip-symbol">&#9702;</span>
+                                <h4>Edge Ecology</h4>
+                                <p class="flip-hint">tap to reveal</p>
+                            </div>
+                            <div class="flip-back">
+                                <p>In nature, the richest ecosystems form at boundaries&mdash;where forest meets meadow, where river meets shore. Ecologists call these ecotones. The in-between is not empty space. It's where the most diverse, adaptive, and resilient life forms emerge. So it is with you.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="quote-box">
+                    <p class="quote-text">"Between stimulus and response there is a space. In that space is our freedom and our power to choose."</p>
+                    <p class="quote-author">&mdash; Viktor Frankl</p>
+                </div>
+
+                <div class="callout amber">
+                    <p><strong>The clinical frame:</strong> Today's group uses expressive arts to explore liminality&mdash;the psychological space between an old self and an emerging one. We draw on Yalom's existential factors (freedom, isolation, meaning, mortality), Frankl's logotherapy (meaning-making through suffering), and polyvagal theory (the body's experience of safety and threat during identity transitions).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 3: CREATIVE STATIONS ==================== -->
+        <div class="page" id="page2">
+            <div class="card">
+                <h2>Seven Stations of Creative Liminality</h2>
+                <p class="body-text" style="margin-bottom:1.5rem;">
+                    Move between stations at your own pace. There is no right order, no requirement to visit every station, and no correct way to engage. Let yourself be drawn to whatever edge calls you. Trust the pull.
+                </p>
+
+                <div class="station-progress">
+                    <span class="st-badge" data-station="visual">&#9661; Visual</span>
+                    <span class="st-badge" data-station="movement">&#8734; Movement</span>
+                    <span class="st-badge" data-station="music">&#9835; Music</span>
+                    <span class="st-badge" data-station="writing">&#9998; Writing</span>
+                    <span class="st-badge" data-station="drama">&#9671; Drama</span>
+                    <span class="st-badge" data-station="fashion">&#10022; Fashion</span>
+                    <span class="st-badge" data-station="intuitive">&#9702; Intuitive</span>
+                </div>
+
+                <div class="station-grid">
+                    <div class="station-card" onclick="openStation('visual')">
+                        <span class="station-symbol">&#9661;</span>
+                        <h3>Visual Arts</h3>
+                        <p class="st-sub">Collage &middot; Drawing &middot; Painting &middot; Mixed Media</p>
+                        <p class="st-desc">Give your in-between a visible form. What does the space between two selves look like?</p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('movement')">
+                        <span class="station-symbol">&#8734;</span>
+                        <h3>Movement</h3>
+                        <p class="st-sub">Embodied Expression &middot; Somatic Exploration</p>
+                        <p class="st-desc">Let your body inhabit the threshold. Move between holding on and letting go.</p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('music')">
+                        <span class="station-symbol">&#9835;</span>
+                        <h3>Music & Sound</h3>
+                        <p class="st-sub">Voice &middot; Rhythm &middot; Instruments &middot; Playlist</p>
+                        <p class="st-desc">What does your edge sound like? The hush between songs. The silence before the next thing begins.</p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('writing')">
+                        <span class="station-symbol">&#9998;</span>
+                        <h3>Writing & Poetry</h3>
+                        <p class="st-sub">Letters &middot; Poetry &middot; Story &middot; Stream of Consciousness</p>
+                        <p class="st-desc">Write from the doorway. Write the sentence that lives between who you were and who you're becoming.</p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('drama')">
+                        <span class="station-symbol">&#9671;</span>
+                        <h3>Drama & Performance</h3>
+                        <p class="st-sub">Role Play &middot; Embodiment &middot; Theater</p>
+                        <p class="st-desc">Perform the threshold. Give voice to the parts of you that are neither here nor there.</p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('fashion')">
+                        <span class="station-symbol">&#10022;</span>
+                        <h3>Fashion & Adornment</h3>
+                        <p class="st-sub">Costume &middot; Accessories &middot; Body Art</p>
+                        <p class="st-desc">How do you dress for a self that doesn't fully exist yet? What does the in-between wear?</p>
+                    </div>
+
+                    <div class="station-card" onclick="openStation('intuitive')">
+                        <span class="station-symbol">&#9702;</span>
+                        <h3>Open Intuitive</h3>
+                        <p class="st-sub">Follow Your Creative Instinct</p>
+                        <p class="st-desc">No structure. No prompts. Dusk doesn't follow instructions. Neither do you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 4: DISCUSSION ==================== -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h2>Large Group Discussion</h2>
+                <p class="body-text" style="margin-bottom:1.5rem;">
+                    These prompts move from surface to depth. Start where the group has energy. Let silence be part of the conversation.
+                </p>
+
+                <ol class="discussion-list">
+                    <li class="discussion-item">
+                        What station did you spend the most time at, and what drew you there? <span class="depth-tag surface">Surface</span>
+                    </li>
+                    <li class="discussion-item">
+                        What surprised you about what emerged in your creative work today? <span class="depth-tag surface">Surface</span>
+                    </li>
+                    <li class="discussion-item">
+                        Where do you feel the threshold most in your body right now&mdash;the place where the old you and the emerging you meet? <span class="depth-tag mid">Mid</span>
+                    </li>
+                    <li class="discussion-item">
+                        Frankl wrote that meaning is found in the space between suffering and response. What meaning are you making from your current in-between? <span class="depth-tag mid">Mid</span>
+                    </li>
+                    <li class="discussion-item">
+                        What part of your old identity are you most afraid to let go of&mdash;and what would it mean if you did? <span class="depth-tag deep">Deep</span>
+                    </li>
+                    <li class="discussion-item">
+                        If you could say one honest thing from the threshold&mdash;to this room, to yourself, to whoever needs to hear it&mdash;what would it be? <span class="depth-tag deep">Deep</span>
+                    </li>
+                </ol>
+
+                <div class="callout indigo" style="margin-top:1.5rem;">
+                    <p><strong>Facilitator note:</strong> Hold space for silence after deep prompts. Liminality often resists language. If the room goes quiet, name it: "This is what the threshold sounds like. It's okay to be here without words."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 5: CLOSING ==================== -->
+        <div class="page" id="page4">
+            <div class="card">
+                <h2>Affirmations from the Threshold</h2>
+                <ul class="affirmation-list">
+                    <li>I do not need to know where I am going to be exactly where I need to be.</li>
+                    <li>The space between who I was and who I am becoming is not empty. It is full of possibility.</li>
+                    <li>I am allowed to grieve what I am leaving and welcome what I cannot yet see.</li>
+                    <li>My discomfort at the edge is not a sign of failure. It is the feeling of growth.</li>
+                    <li>I am not lost. I am liminal. And liminality is where the richest life happens.</li>
+                    <li>I can stand at the threshold for as long as I need. There is no deadline on becoming.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Facilitator Closing Script</h2>
+                <div class="script-box">
+                    <p>We've spent this session standing at the threshold&mdash;not rushing through it, not turning back, just being here. That takes more courage than most people realize.</p>
+
+                    <p>In recovery, we're often told the goal is to arrive somewhere: a new identity, a healed self, a different life. And that's partly true. But what we practiced today is something deeper&mdash;the willingness to be in the middle. To hold uncertainty without collapsing. To let the old story end before the new one has been written.</p>
+
+                    <p>Yalom taught that the anxiety of freedom is the price of being fully alive. Frankl taught that meaning isn't found only at the destination&mdash;it's woven into the journey, especially the hardest stretches. You are in one of those stretches right now. And you showed up.</p>
+
+                    <p>What you created today&mdash;with your hands, your body, your voice, your words&mdash;is not just art. It's evidence. Evidence that you can stand at the edge of yourself and not disappear. That you can hold two truths at once. That the in-between is not nothing. It's everything.</p>
+
+                    <p>As you leave this room, take the threshold with you. Not as a burden, but as a reminder: you are standing in the most interesting part of your own story. The chapter between chapters. The dusk that holds every color the day has known.</p>
+
+                    <p><em>You do not have to cross tonight. You just have to stay honest about where you are.</em></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Check-Out</h2>
+                <p class="body-text" style="margin-bottom:1rem;">One sentence from the doorway. To yourself, to the room, to no one in particular.</p>
+                <div class="checkout-box">
+                    <textarea id="checkoutText" placeholder="From here, I can see..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATION MODAL -->
+    <div id="stationModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeStation()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        /* ---- Station Content ---- */
+        const stationContent = {
+            visual: {
+                title: "&#9661; Visual Arts Station",
+                subtitle: "Making the Invisible Visible",
+                prompts: [
+                    "<strong>Map your edges:</strong> Draw or paint a map of the borders in your life right now. Where are you between things&mdash;between identities, relationships, beliefs? Don't make it geographic. Make it emotional. Let the edges overlap and blur.",
+                    "<strong>Dusk palette:</strong> Mix the colors you see at dusk&mdash;the violets, ambers, roses, deepening blues. Use only those colors to paint or draw the feeling of your current transition. Let the colors speak what words cannot.",
+                    "<strong>Collage the doorway:</strong> Create a collage with two halves. One side: images of who you've been. Other side: images of who you might be becoming. Then focus on the seam in the middle. Add to the seam. That's where you live right now.",
+                    "<strong>Before the name:</strong> Create something that represents a feeling you have right now that doesn't have a word yet. Don't try to make it recognizable. Let it be abstract, unresolved, unnamed.",
+                    "<strong>Silhouette at the threshold:</strong> Draw a figure standing in a doorway. The light comes from both sides&mdash;different colors, different qualities. What does the figure look like caught between two kinds of light?",
+                    "<strong>Blur on purpose:</strong> Create something deliberately out of focus. Smudge it. Blend the edges. Resist the urge to sharpen. This is what liminality looks like. This is you right now, and it is honest."
+                ]
+            },
+            movement: {
+                title: "&#8734; Movement Station",
+                subtitle: "The Body at the Threshold",
+                prompts: [
+                    "<strong>Dance the doorway:</strong> Stand between two objects or in a literal doorway. Move without fully committing to either side. Lean forward, pull back. Reach, retreat. Let your body feel the push and pull of being between.",
+                    "<strong>Move between selves:</strong> Begin moving as your past self&mdash;however that body held itself. Slowly shift into the body of who you're becoming. Spend most of your time in the transition. That's where the work is.",
+                    "<strong>Slow motion crossing:</strong> Walk across the room as slowly as possible. Each step is a micro-decision. Notice the moment between lifting your foot and placing it down. That moment is the threshold. Stretch it.",
+                    "<strong>Edge walk:</strong> Find a line on the floor. Walk along it. One side is the known. The other is the unknown. Notice when you wobble. Wobbling is honest.",
+                    "<strong>Shake and stillness:</strong> Alternate between vigorous shaking (30 seconds) and complete stillness (30 seconds). The moment between movement and stillness&mdash;that's dusk. That's the edge. Learn to live there.",
+                    "<strong>Dance with your shadow:</strong> Find your shadow on the wall or floor. Move with it. Your shadow is always a slightly different version of you&mdash;stretched, compressed, shifted. It's the liminal you. Follow its lead."
+                ]
+            },
+            music: {
+                title: "&#9835; Music & Sound Station",
+                subtitle: "The Sound Between",
+                prompts: [
+                    "<strong>The sound between notes:</strong> Play or hum a note. Then another. Focus not on the notes but on the silence between them. That silence is the threshold. Can you make it longer? Can you inhabit it?",
+                    "<strong>Dusk soundtrack:</strong> Choose 3-5 songs that capture the feeling of being between. Not endings. Not beginnings. Songs that live in the middle. Build your threshold playlist.",
+                    "<strong>Fade in / Fade out:</strong> Using your voice or an instrument, create a sound that transitions from one quality to another&mdash;loud to soft, fast to slow, major to minor. Stay as long as you can in the transition itself.",
+                    "<strong>Layer the contradictions:</strong> Make two sounds at once that don't obviously belong together. A hum and a rhythm. A whisper and a stomp. Liminality is the experience of holding contradictions. Let them coexist.",
+                    "<strong>Sound of the unnamed:</strong> Make the sound of a feeling you can't name. Don't try to make it musical. Let it be raw, strange, new. You're giving voice to something that hasn't had one before.",
+                    "<strong>Echo:</strong> Make a sound and listen to it fade. The echo is neither the original sound nor silence. It's the in-between. What does your echo want to say?"
+                ]
+            },
+            writing: {
+                title: "&#9998; Writing & Poetry Station",
+                subtitle: "Words at the Edge",
+                prompts: [
+                    "<strong>Letter from the doorway:</strong> Begin with 'From here, I can see both directions.' Describe what you see when you look back. What you see when you look forward. What it feels like to stand between.",
+                    "<strong>Two-voice poem:</strong> Write a poem in two columns. Left: the voice of who you were. Right: the voice of who you're becoming. Let them talk to each other, over each other, past each other.",
+                    "<strong>Inventory of betweens:</strong> List everything you're between right now. Between identities. Between beliefs. Between relationships. Be specific. 'Between' is a location. Where exactly are you?",
+                    "<strong>Name the unnamed:</strong> Write about a feeling you're having that doesn't have a word. Describe it in detail. Give it a name. Define it like a dictionary entry. You just expanded the language.",
+                    "<strong>The myth of your threshold:</strong> Write your current transition as a myth in third person: 'There was once someone who reached the edge of everything they knew...' Let the story find its own ending. Or let it remain unfinished.",
+                    "<strong>What I'm not anymore / What I'm not yet:</strong> Two lists. The first: things no longer true about you. The second: things not yet true. You live between these lists."
+                ]
+            },
+            drama: {
+                title: "&#9671; Drama & Performance Station",
+                subtitle: "Performing the In-Between",
+                prompts: [
+                    "<strong>Two chairs, one threshold:</strong> Place two chairs facing each other. One is your past self. One is your future self. Sit in each. Let them speak. Then stand between the chairs. What does the space between them know?",
+                    "<strong>Monologue from the doorway:</strong> Stand at the edge of the room. Speak as the version of you that exists only in transitions&mdash;not the before, not the after, but the during. What does this self know that the others don't?",
+                    "<strong>Perform the blur:</strong> For three minutes, try to be two people at once. Your old self and your emerging self occupying the same body. Let them negotiate. Let them struggle. Let them surprise you.",
+                    "<strong>The last day and the first day:</strong> Perform the last day of being someone and the first day of being someone else. They are the same day. Show that.",
+                    "<strong>Freeze at the edge:</strong> Move freely through the room. When you feel an edge&mdash;a shift, a boundary, a moment of uncertainty&mdash;freeze. Hold the pose. This is your edge-body. Let it be seen.",
+                    "<strong>Dialogue between day and night:</strong> Day says 'Decide. Commit. Be certain.' Night says 'Dissolve. Let go. Disappear.' You are dusk. Speak as dusk. What does dusk say to both of them?"
+                ]
+            },
+            fashion: {
+                title: "&#10022; Fashion & Adornment Station",
+                subtitle: "Wearing the In-Between",
+                prompts: [
+                    "<strong>Dress for the threshold:</strong> You're not dressing for who you were or who you'll be. You're dressing for the doorway. What does transition wear? Sketch it, describe it, or assemble it.",
+                    "<strong>Half and half:</strong> Style one half of yourself as your old self, the other as your emerging self. Let the seam be visible. Let the mismatch be the point.",
+                    "<strong>Dusk colors:</strong> Indigo, amber, rose, deepening blue. Wear them. Wrap yourself in them. Let the colors signal that you are in a transitional hour.",
+                    "<strong>The thing you're not ready to take off:</strong> What are you wearing&mdash;literally or metaphorically&mdash;that belongs to your old self? Hold it. Name what it represents. You don't have to remove it today.",
+                    "<strong>Create a talisman:</strong> Make or choose one small wearable object that represents your edge. Something to carry as a reminder: I am between, and that is a real place to be.",
+                    "<strong>Costume for the unnamed:</strong> Design an outfit for the feeling you can't name. What would it wear? What texture, weight, color? Sometimes clothing knows things before words do."
+                ]
+            },
+            intuitive: {
+                title: "&#9702; Open Intuitive Station",
+                subtitle: "Trust the Edge",
+                prompts: [
+                    "<strong>No instructions.</strong> Your creative instinct knows what it needs. Follow it without questioning. Dusk doesn't explain itself. Neither do you.",
+                    "<strong>Cross-pollinate:</strong> Mix visual art with movement. Write while you dance. Sing while you draw. Liminality doesn't respect categories. Neither should your art today.",
+                    "<strong>Create without resolving:</strong> Start something and deliberately don't finish it. Let it stay at its edge. Resist the urge to complete it. That incompleteness is the truth.",
+                    "<strong>Follow the discomfort:</strong> What creative urge feels most uncomfortable right now? Go there. The edge is always a little uncomfortable. That's how you know it's real.",
+                    "<strong>Make something that contradicts itself:</strong> Beautiful and unsettling. Loud and quiet. Old and new. Let the contradiction exist. You are the contradiction. That is not a problem.",
+                    "<strong>Gift something unfinished:</strong> Create something incomplete and offer it to someone in the room. Let them hold your in-between. We do not have to be whole to be witnessed."
+                ]
+            }
+        };
+
+        /* ---- State ---- */
+        let currentPage = 0;
+        let visitedPages = new Set([0]);
+        let visitedStations = new Set();
+        let breathInterval = null;
+
+        /* ---- Navigation ---- */
+        function showPage(idx) {
+            currentPage = idx;
+            visitedPages.add(idx);
+            document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('active', i === idx));
+            const pills = document.querySelectorAll('#navPills button');
+            pills.forEach((btn, i) => {
+                btn.classList.toggle('active', i === idx);
+                if (visitedPages.has(i) && i !== idx) btn.classList.add('visited');
+            });
+            document.getElementById('progressFill').style.width = ((idx + 1) / 5 * 100) + '%';
+            document.getElementById('progressLabel').textContent = (idx + 1) + ' / 5';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ---- Breath Anchor ---- */
+        function toggleBreath() {
+            const circle = document.getElementById('breathCircle');
+            const text = document.getElementById('breathText');
+            const label = document.getElementById('breathLabel');
+
+            if (breathInterval) {
+                clearInterval(breathInterval);
+                breathInterval = null;
+                circle.classList.remove('active');
+                text.textContent = 'Begin';
+                label.textContent = 'Tap to start';
+                return;
+            }
+
+            circle.classList.add('active');
+            const phases = ['Breathe In...', 'Hold...', 'Breathe Out...', 'Rest...'];
+            let phase = 0;
+            text.textContent = phases[0];
+            label.textContent = 'Follow the rhythm';
+
+            breathInterval = setInterval(() => {
+                phase = (phase + 1) % 4;
+                text.textContent = phases[phase];
+            }, 2000);
+        }
+
+        /* ---- Zone Selector ---- */
+        function selectZone(el) {
+            document.querySelectorAll('.zone-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        /* ---- Stations ---- */
+        function openStation(id) {
+            const content = stationContent[id];
+            const modal = document.getElementById('stationModal');
+            const body = document.getElementById('modalBody');
+
+            visitedStations.add(id);
+            const badge = document.querySelector(`[data-station="${id}"]`);
+            if (badge) badge.classList.add('completed');
+            document.querySelectorAll('.station-card').forEach(card => {
+                if (card.getAttribute('onclick').includes(id)) card.classList.add('visited');
+            });
+
+            let html = '<ul class="prompt-list">';
+            content.prompts.forEach(p => html += `<li>${p}</li>`);
+            html += '</ul>';
+
+            body.innerHTML = `
+                <h2 style="font-family:'Cinzel',serif;">${content.title}</h2>
+                <p style="color:var(--warm-gray);font-style:italic;margin-bottom:1.5rem;font-family:'EB Garamond',serif;">${content.subtitle}</p>
+                <p style="color:var(--slate);line-height:1.8;margin-bottom:1.5rem;">Choose one or more prompts. There is no requirement to do all of them. Let whatever edge calls to you choose.</p>
+                ${html}
+                <div class="callout amber" style="margin-top:1.5rem;">
+                    <p><strong>Remember:</strong> This is process, not product. Your creative expression does not need to be good. It needs to be honest. Let it be unfinished, uncertain, in-between. That is not a flaw. That is the truth.</p>
+                </div>
+            `;
+            modal.classList.add('show');
+        }
+
+        function closeStation() {
+            document.getElementById('stationModal').classList.remove('show');
+        }
+
+        /* ---- Modal close on backdrop click ---- */
+        document.getElementById('stationModal').addEventListener('click', function(e) {
+            if (e.target === this) closeStation();
+        });
+
+        /* ---- Stagger station card animations ---- */
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.station-card').forEach((card, i) => {
+                card.style.animation = `pageIn 0.5s ease ${i * 0.08}s both`;
+            });
+        });
+    </script>
+</body>
+</html>
